@@ -1,0 +1,107 @@
+body {
+    margin: 0;
+    background: #1e1e1e;
+    color: white;
+    font-family: Arial;
+}
+
+.pixel-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    color: #00ffcc;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #111;
+    padding: 10px;
+    text-align: center;
+    z-index: 1000;
+}
+
+.grid-container {
+    position: absolute;
+    top: 160px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow: auto;
+    transition: right 0.3s;
+}
+
+body.sidebar-open .grid-container {
+    right: 250px;
+}
+
+#grid {
+    display: grid;
+    gap: 4px;
+    padding: 10px;
+}
+
+.cell {
+    width: 25px;
+    height: 25px;
+    background: #444;
+    cursor: pointer;
+}
+
+.cell.active {
+    background: #00ffcc;
+}
+
+.ghost {
+    background: #4a6fa5;
+    opacity: 0.6;
+}
+
+.playhead {
+    outline: 2px solid #ffcc00;
+}
+
+button, input, select {
+    margin: 5px;
+    padding: 5px;
+}
+
+/* sidebar */
+#sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    width: 250px;
+    height: 100%;
+    background: #111;
+    padding: 15px;
+    transition: right 0.3s;
+    z-index: 2000;
+}
+
+#sidebar.open {
+    right: 0;
+}
+
+#toggleLayers {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 2100;
+}
+
+.layer-item {
+    padding: 6px;
+    margin: 4px 0;
+    background: #222;
+    cursor: pointer;
+}
+
+.layer-item.active {
+    background: #00ffcc;
+    color: black;
+}
+
+.layer-item:hover {
+    background: #444;
+}
